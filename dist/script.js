@@ -70,9 +70,9 @@ updateActiveSection();
 
 const fleet = {
   betoneira: {
-    image: "concresul_betoneira_02.webp",
-    width: 654,
-    height: 381,
+    image: "betoneira-iveco.webp",
+    width: 1100,
+    height: 825,
     alt: tr("Caminhão betoneira Iveco da Concresul"),
     name: tr("Caminhões betoneira"),
     label: tr("TRANSPORTE")

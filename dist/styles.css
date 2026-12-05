@@ -517,3 +517,8 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 .site-tools input[type=checkbox] {flex:none;accent-color:#176c42}
 .site-tools button {align-self:start;margin-top:.7rem}
 .volume-output {flex-wrap:wrap}
+.mixer-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin-top:2rem}
+.mixer-gallery figure {margin:0;padding:1rem;background:white;border:1px solid var(--line);border-radius:12px}
+.mixer-gallery img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.mixer-gallery figcaption {margin-top:.75rem;text-align:center;font-weight:600;color:var(--green)}
+.hero .hero-truck {object-fit:contain;max-height:76%}
