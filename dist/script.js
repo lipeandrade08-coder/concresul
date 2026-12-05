@@ -70,11 +70,19 @@ updateActiveSection();
 
 const fleet = {
   betoneira: {
-    image: "betoneira-iveco.webp",
+    image: "betoneira-vw-26260.webp",
     width: 1100,
     height: 825,
-    alt: tr("Caminhão betoneira Iveco da Concresul"),
-    name: tr("Caminhões betoneira"),
+    alt: tr("Volkswagen Constellation 26.260"),
+    name: tr("Volkswagen Constellation 26.260"),
+    label: tr("TRANSPORTE")
+  },
+  atron: {
+    image: "betoneira-atron.webp",
+    width: 1100,
+    height: 825,
+    alt: tr("Mercedes-Benz Atron 2729"),
+    name: tr("Mercedes-Benz Atron 2729"),
     label: tr("TRANSPORTE")
   },
   bomba: {
