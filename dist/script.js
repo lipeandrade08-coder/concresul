@@ -85,6 +85,22 @@ const fleet = {
     name: tr("Mercedes-Benz Atron 2729"),
     label: tr("TRANSPORTE")
   },
+  iveco: {
+    image: "betoneira-iveco.webp",
+    width: 1100,
+    height: 825,
+    alt: tr("Iveco"),
+    name: tr("Iveco"),
+    label: tr("TRANSPORTE")
+  },
+  "vw-27260": {
+    image: "betoneira-vw-27260.webp",
+    width: 1100,
+    height: 825,
+    alt: tr("Volkswagen Constellation 27.260"),
+    name: tr("Volkswagen Constellation 27.260"),
+    label: tr("TRANSPORTE")
+  },
   bomba: {
     image: "concresul_bomba_estacionaria.webp",
     width: 1280,
