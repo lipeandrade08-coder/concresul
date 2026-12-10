@@ -233,8 +233,22 @@
         <div class="volume-card" id="volume-tool" hidden>
           <form class="volume-form" id="volume-estimator" method="post">
             <h3>Planejador de concretagem</h3>
-            <div class="field"><label for="slab">Tipo de laje ou peça</label>
-              <select id="slab"><option value="">Laje maciça ou peça retangular</option><option>H2</option><option>H8</option><option>H10</option><option>H12</option></select>
+            <div class="field"><label for="slab">Tipo de peça</label>
+              <select id="slab">
+                <option value="floor">Piso de concreto</option>
+                <option value="screed">Contrapiso</option>
+                <option value="walk">Calçada</option>
+                <option value="solid">Laje maciça</option>
+                <option>H2</option>
+                <option>H8</option>
+                <option>H10</option>
+                <option>H12</option>
+                <option value="raft">Radier retangular</option>
+                <option value="beam">Viga retangular</option>
+                <option value="column">Pilar retangular</option>
+                <option value="footing">Sapata retangular de altura constante</option>
+                <option value="other">Outra peça retangular</option>
+              </select>
             </div>
             <div class="piece-details">
               <div class="field"><label for="piece-name">Nome da peça <span class="optional">opcional</span></label><input id="piece-name" name="pieceName" placeholder="Ex.: Laje do térreo" maxlength="48"></div>

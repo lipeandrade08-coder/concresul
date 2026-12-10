@@ -131,7 +131,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/betoneira-vw-27260.svg" as="image">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/json" id="page-translations">{"(a confirmar com a Concresul)": "(subject to confirmation by Concresul)", "Abrir conversa": "Open chat", "Abrir menu": "Open menu", "Adicionar peça": "Add section", "BOMBEAMENTO": "PUMPING", "Bomba estacionária": "Stationary concrete pump", "Caminhão da Concresul equipado com bomba estacionária de concreto e mangotes": "Concresul truck equipped with a stationary concrete pump and hoses", "Cidade da obra:": "Project city:", "Concreto usinado": "Ready-mix concrete", "Consumo": "Consumption", "Data desejada:": "Preferred date:", "Detalhes da obra:": "Project details:", "Editar": "Edit", "Espessura": "Thickness", "Estimativa incluída no orçamento. Confirme o volume com a Concresul antes de fechar o pedido.": "Estimate added to your quote request. Confirm the volume with Concresul before placing an order.", "Estimativa por peça:": "Estimate by section:", "Fechar menu": "Close menu", "Gostaria de consultar a entrega de concreto para": "I would like to check concrete delivery to", "Informe um volume maior que zero. Exemplo: 2,5.": "Enter a volume greater than zero. Example: 2.5.", "Informe uma medida maior que zero. Exemplo: 2,5.": "Enter a measurement greater than zero. Example: 2.5.", "Iveco": "Iveco", "Nome:": "Name:", "Olá, Concresul! Gostaria de solicitar um orçamento.": "Hi, Concresul! I’d like to request a quote.", "Outras peças incluídas no total:": "Other sections included in the total:", "Peça": "Section", "Preencha este campo.": "Fill out this field.", "Pá-carregadeira SDLG": "SDLG wheel loader", "Remover": "Remove", "Salvar peça": "Save section", "Serviço:": "Service:", "Sua solicitação está pronta. Confira e finalize o envio no WhatsApp.": "Your request is ready. Review and send it on WhatsApp.", "TRANSPORTE": "DELIVERY", "USINA": "PLANT", "Use o consumo de concreto em L/m² do projeto ou da ficha do fabricante para esta laje, incluindo capa e nervuras. Se tiver dúvida, consulte a Concresul.": "Use the concrete consumption in L/m² specified for this slab by the designer or manufacturer, including topping and ribs. Ask Concresul if unsure.", "Volkswagen Constellation 27.260": "Volkswagen Constellation 27.260", "Volume aproximado:": "Approximate volume:", "un.": "units"}</script>
+  <script type="application/json" id="page-translations">{"(a confirmar com a Concresul)": "(subject to confirmation by Concresul)", "Abrir conversa": "Open chat", "Abrir menu": "Open menu", "Adicionar peça": "Add section", "Altura": "Height", "BOMBEAMENTO": "PUMPING", "Bomba estacionária": "Stationary concrete pump", "Caminhão da Concresul equipado com bomba estacionária de concreto e mangotes": "Concresul truck equipped with a stationary concrete pump and hoses", "Cidade da obra:": "Project city:", "Comprimento e largura da base em metros. Altura em centímetros.": "Base length and width in meters. Height in centimeters.", "Comprimento e largura em metros. Altura em centímetros.": "Length and width in meters. Height in centimeters.", "Concreto usinado": "Ready-mix concrete", "Consumo": "Consumption", "Data desejada:": "Preferred date:", "Detalhes da obra:": "Project details:", "Editar": "Edit", "Espessura": "Thickness", "Estimativa incluída no orçamento. Confirme o volume com a Concresul antes de fechar o pedido.": "Estimate added to your quote request. Confirm the volume with Concresul before placing an order.", "Estimativa por peça:": "Estimate by section:", "Fechar menu": "Close menu", "Gostaria de consultar a entrega de concreto para": "I would like to check concrete delivery to", "Informe um volume maior que zero. Exemplo: 2,5.": "Enter a volume greater than zero. Example: 2.5.", "Informe uma medida maior que zero. Exemplo: 2,5.": "Enter a measurement greater than zero. Example: 2.5.", "Iveco": "Iveco", "Nome:": "Name:", "Olá, Concresul! Gostaria de solicitar um orçamento.": "Hi, Concresul! I’d like to request a quote.", "Outras peças incluídas no total:": "Other sections included in the total:", "Peça": "Section", "Preencha este campo.": "Fill out this field.", "Pá-carregadeira SDLG": "SDLG wheel loader", "Remover": "Remove", "Salvar peça": "Save section", "Serviço:": "Service:", "Sua solicitação está pronta. Confira e finalize o envio no WhatsApp.": "Your request is ready. Review and send it on WhatsApp.", "TRANSPORTE": "DELIVERY", "USINA": "PLANT", "Use o consumo de concreto em L/m² do projeto ou da ficha do fabricante para esta laje, incluindo capa e nervuras. Se tiver dúvida, consulte a Concresul.": "Use the concrete consumption in L/m² specified for this slab by the designer or manufacturer, including topping and ribs. Ask Concresul if unsure.", "Volkswagen Constellation 27.260": "Volkswagen Constellation 27.260", "Volume aproximado:": "Approximate volume:", "un.": "units"}</script>
   <script src="../script.js" defer></script>
   <script src="../motion.js" defer></script>
 </head>
@@ -234,8 +234,22 @@
         <div class="volume-card" id="volume-tool" hidden>
           <form class="volume-form" id="volume-estimator" method="post">
             <h3>Concrete pour planner</h3>
-            <div class="field"><label for="slab">Slab or element type</label>
-              <select id="slab"><option value="">Solid slab or rectangular element</option><option>H2</option><option>H8</option><option>H10</option><option>H12</option></select>
+            <div class="field"><label for="slab">Element type</label>
+              <select id="slab">
+                <option value="floor">Concrete floor</option>
+                <option value="screed">Floor screed</option>
+                <option value="walk">Sidewalk</option>
+                <option value="solid">Solid slab</option>
+                <option>H2</option>
+                <option>H8</option>
+                <option>H10</option>
+                <option>H12</option>
+                <option value="raft">Rectangular raft foundation</option>
+                <option value="beam">Rectangular beam</option>
+                <option value="column">Rectangular column</option>
+                <option value="footing">Uniform-height rectangular footing</option>
+                <option value="other">Other rectangular element</option>
+              </select>
             </div>
             <div class="piece-details">
               <div class="field"><label for="piece-name">Section name <span class="optional">optional</span></label><input id="piece-name" name="pieceName" placeholder="E.g. Ground-floor slab" maxlength="48"></div>

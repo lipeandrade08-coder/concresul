@@ -268,7 +268,7 @@ function renderPlan() {
     const measurements = document.createElement("span");
     title.textContent = piece.name;
     measurements.textContent = piece.dimensions.map(value => decimalFormat.format(value))
-      .map((value, index) => value + (index === 2 ? (piece.slab ? " L/m²" : " cm") : " m"))
+      .map((value, index) => value + (index === 2 ? (usesConsumption(piece.slab) ? " L/m²" : " cm") : " m"))
       .join(" × ");
     if (piece.quantity > 1) measurements.textContent = piece.quantity + " " + tr("un.") + " · " + measurements.textContent;
     info.append(title, measurements);
@@ -293,14 +293,24 @@ function renderPlan() {
 const slab = document.getElementById("slab");
 const hint = document.getElementById("measure-example");
 const defaultHint = hint.textContent;
+function usesConsumption(type) {
+  return ["H2", "H8", "H10", "H12"].includes(type);
+}
+
 function updateSlab() {
-  const rated = Boolean(slab.value);
-  document.querySelector('label[for="piece-depth"]').textContent = rated ? tr("Consumo") : tr("Espessura");
+  const rated = usesConsumption(slab.value);
+  const height = ["beam", "column", "footing"].includes(slab.value);
+  document.querySelector('label[for="piece-depth"]').textContent = rated ? tr("Consumo") : height ? tr("Altura") : tr("Espessura");
   dimensions[2].nextElementSibling.textContent = rated ? "L/m²" : "cm";
-  dimensions[2].placeholder = rated ? "" : "10";
+  dimensions[2].placeholder = rated || height ? "" : "10";
   dimensions[2].value = "";
   dimensions[2].setCustomValidity("");
   hint.textContent = rated ? tr("Use o consumo de concreto em L/m² do projeto ou da ficha do fabricante para esta laje, incluindo capa e nervuras. Se tiver dúvida, consulte a Concresul.") : defaultHint;
+  if (height) {
+    hint.textContent = slab.value === "beam"
+      ? tr("Comprimento e largura em metros. Altura em centímetros.")
+      : tr("Comprimento e largura da base em metros. Altura em centímetros.");
+  }
 }
 slab.addEventListener("change", updateSlab);
 
@@ -329,10 +339,10 @@ estimator.addEventListener("submit", event => {
     id,
     slab: slab.value,
     customName: pieceName.value.trim(),
-    name: [slab.value, pieceName.value.trim()].filter(Boolean).join(" · ") || tr("Peça") + " " + id,
+    name: [slab.selectedOptions[0].textContent, pieceName.value.trim()].filter(Boolean).join(" · ") || tr("Peça") + " " + id,
     dimensions: measures,
     quantity,
-    volume: length * width * depth * quantity / (slab.value ? 1000 : 100)
+    volume: length * width * depth * quantity / (usesConsumption(slab.value) ? 1000 : 100)
   };
   if (editingId === null) pieces.push(piece);
   else pieces[pieces.findIndex(item => item.id === id)] = piece;
@@ -403,7 +413,7 @@ document.getElementById("download-plan").addEventListener("click", () => {
   const lines = ["Concresul", document.querySelector("#piece-summary h4").textContent, ""];
   for (const piece of pieces) {
     const dimensions = piece.dimensions.map((value, index) =>
-      decimalFormat.format(value) + (index === 2 ? (piece.slab ? " L/m²" : " cm") : " m")).join(" × ");
+      decimalFormat.format(value) + (index === 2 ? (usesConsumption(piece.slab) ? " L/m²" : " cm") : " m")).join(" × ");
     lines.push(piece.name + " · " + piece.quantity + " × (" + dimensions + ") · " +
       decimalFormat.format(piece.volume) + " m³");
   }
