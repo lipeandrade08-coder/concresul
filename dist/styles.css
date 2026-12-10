@@ -518,3 +518,7 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 .site-tools button {align-self:start;margin-top:.7rem}
 .volume-output {flex-wrap:wrap}
 .hero .hero-truck {object-fit:contain;max-height:76%}
+#piece-depth { padding-inline-end: 3.25rem; }
+@media (max-width: 560px) {
+  .volume-dimensions {grid-template-columns:1fr}
+}

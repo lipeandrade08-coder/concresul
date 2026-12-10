@@ -69,24 +69,16 @@ window.addEventListener("scroll", () => {
 updateActiveSection();
 
 const fleet = {
-  betoneira: {
-    image: "betoneira-vw-26260.webp",
+  loader: {
+    image: "carregadeira-sdlg.webp",
     width: 1100,
-    height: 825,
-    alt: tr("Volkswagen Constellation 26.260"),
-    name: tr("Volkswagen Constellation 26.260"),
-    label: tr("TRANSPORTE")
-  },
-  atron: {
-    image: "betoneira-atron.webp",
-    width: 1100,
-    height: 825,
-    alt: tr("Mercedes-Benz Atron 2729"),
-    name: tr("Mercedes-Benz Atron 2729"),
-    label: tr("TRANSPORTE")
+    height: 563,
+    alt: tr("Pá-carregadeira SDLG"),
+    name: tr("Pá-carregadeira SDLG"),
+    label: tr("USINA")
   },
   iveco: {
-    image: "betoneira-iveco.webp",
+    image: "betoneira-iveco.svg",
     width: 1100,
     height: 825,
     alt: tr("Iveco"),
@@ -94,7 +86,7 @@ const fleet = {
     label: tr("TRANSPORTE")
   },
   "vw-27260": {
-    image: "betoneira-vw-27260.webp",
+    image: "betoneira-vw-27260.svg",
     width: 1100,
     height: 825,
     alt: tr("Volkswagen Constellation 27.260"),
@@ -276,7 +268,7 @@ function renderPlan() {
     const measurements = document.createElement("span");
     title.textContent = piece.name;
     measurements.textContent = piece.dimensions.map(value => decimalFormat.format(value))
-      .map((value, index) => value + (index === 2 ? " cm" : " m"))
+      .map((value, index) => value + (index === 2 ? (piece.slab ? " L/m²" : " cm") : " m"))
       .join(" × ");
     if (piece.quantity > 1) measurements.textContent = piece.quantity + " " + tr("un.") + " · " + measurements.textContent;
     info.append(title, measurements);
@@ -298,8 +290,23 @@ function renderPlan() {
   output.value = hasPieces ? decimalFormat.format(totalVolume()) + " m³" : "—";
 }
 
+const slab = document.getElementById("slab");
+const hint = document.getElementById("measure-example");
+const defaultHint = hint.textContent;
+function updateSlab() {
+  const rated = Boolean(slab.value);
+  document.querySelector('label[for="piece-depth"]').textContent = rated ? tr("Consumo") : tr("Espessura");
+  dimensions[2].nextElementSibling.textContent = rated ? "L/m²" : "cm";
+  dimensions[2].placeholder = rated ? "" : "10";
+  dimensions[2].value = "";
+  dimensions[2].setCustomValidity("");
+  hint.textContent = rated ? tr("Use o consumo de concreto em L/m² do projeto ou da ficha do fabricante para esta laje, incluindo capa e nervuras. Se tiver dúvida, consulte a Concresul.") : defaultHint;
+}
+slab.addEventListener("change", updateSlab);
+
 function resetEstimator() {
   estimator.reset();
+  updateSlab();
   dimensions.forEach(field => field.setCustomValidity(""));
   editingId = null;
   savePiece.textContent = tr("Adicionar peça");
@@ -320,10 +327,12 @@ estimator.addEventListener("submit", event => {
   const id = editingId ?? nextPieceId++;
   const piece = {
     id,
-    name: pieceName.value.trim() || tr("Peça") + " " + id,
+    slab: slab.value,
+    customName: pieceName.value.trim(),
+    name: [slab.value, pieceName.value.trim()].filter(Boolean).join(" · ") || tr("Peça") + " " + id,
     dimensions: measures,
     quantity,
-    volume: length * width * depth * quantity / 100
+    volume: length * width * depth * quantity / (slab.value ? 1000 : 100)
   };
   if (editingId === null) pieces.push(piece);
   else pieces[pieces.findIndex(item => item.id === id)] = piece;
@@ -347,7 +356,9 @@ pieceList.addEventListener("click", event => {
   if (button.dataset.pieceAction === "edit") {
     resetEstimator();
     editingId = piece.id;
-    pieceName.value = piece.name;
+    slab.value = piece.slab;
+    updateSlab();
+    pieceName.value = piece.customName;
     pieceQuantity.value = piece.quantity;
     dimensions.forEach((field, dimensionIndex) => {
       field.value = decimalFormat.format(piece.dimensions[dimensionIndex]);
@@ -392,7 +403,7 @@ document.getElementById("download-plan").addEventListener("click", () => {
   const lines = ["Concresul", document.querySelector("#piece-summary h4").textContent, ""];
   for (const piece of pieces) {
     const dimensions = piece.dimensions.map((value, index) =>
-      decimalFormat.format(value) + (index === 2 ? " cm" : " m")).join(" × ");
+      decimalFormat.format(value) + (index === 2 ? (piece.slab ? " L/m²" : " cm") : " m")).join(" × ");
     lines.push(piece.name + " · " + piece.quantity + " × (" + dimensions + ") · " +
       decimalFormat.format(piece.volume) + " m³");
   }
