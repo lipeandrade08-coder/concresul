@@ -66,7 +66,7 @@ window.addEventListener("scroll", () => {
     requestAnimationFrame(updateActiveSection);
   }
 }, { passive: true });
-updateActiveSection();
+requestAnimationFrame(() => requestAnimationFrame(updateActiveSection));
 
 const fleet = {
   loader: {

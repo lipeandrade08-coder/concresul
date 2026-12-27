@@ -5,13 +5,12 @@
 
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fleetImage = document.getElementById("fleet-image");
-  const heading = document.querySelector(".hero-copy");
   const heroImage = document.querySelector(".hero-truck");
   const truckImages = [...document.querySelectorAll(".service-image img"), fleetImage];
   const sections = document.querySelectorAll(
     ".section-heading, .service-card, .about-copy, .about-details, .fleet-copy, .fleet-display, .planning-copy, .volume-card, .contact-copy, .quote-form, .faq-inner > div"
   );
-  const targets = [heading, heroImage, ...sections, ...truckImages];
+  const targets = [...sections, ...truckImages];
   const seen = new WeakSet();
   const running = new Map();
   let observer;

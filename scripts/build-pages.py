@@ -96,7 +96,7 @@ def render(path, row):
 <meta property="og:url" content="{url}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{base+img}"><meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/guias.css">
 <script type="application/ld+json">{schema}</script>
 </head><body>
@@ -110,7 +110,7 @@ def render(path, row):
 <h1>{headline}</h1><p>{lead}</p>
 <a class="button" href="{wa}">Pedir orçamento no WhatsApp</a>
 <a class="guide-action" href="{target}#orcamento">Preencher dados da obra →</a></div>
-<img src="{img}" alt="{alt}" fetchpriority="high"></div></div>
+<img src="{img}" srcset="/assets/{photos[index]}-600.webp 600w, /assets/{photos[index]}-840.webp 840w, {img} {1280 if index==2 else 1100}w" sizes="(max-width:850px) min(80vw, 340px), 43vw" alt="{alt}" fetchpriority="high"></div></div>
 <div class="container content"><article><h2>{heading}</h2>{faq}{more}</article>
 <aside><h2>Prepare seu pedido</h2><ul><li>{'Bairro ou CEP em '+name if city else 'Cidade e bairro da obra'}</li><li>{field}</li><li>Data prevista para concretar</li></ul>
 <a href="{target}#calcular">Calcular volume em m³ →</a><a href="{target}#orcamento">Preencher orçamento →</a></aside></div>
