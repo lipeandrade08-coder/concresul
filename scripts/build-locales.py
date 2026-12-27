@@ -86,6 +86,8 @@ class LocalePage(HTMLParser):
             return f'{name}="{escape(value, quote=True)}"'
 
         raw = ATTR.sub(replace_attribute, raw)
+        if tag == 'track' and attributes.get('srclang') == self.language:
+            raw = raw[:-1] + ' default>'
         if tag == 'a' and attributes.get('hreflang'):
             raw = raw.replace(' aria-current="page"', '')
             if attributes['hreflang'] == self.language:

@@ -49,6 +49,9 @@
       },
       "mainEntity": {
         "@id": "https://concresulconcreto.com.br/#empresa"
+      },
+      "video": {
+        "@id": "https://concresulconcreto.com.br/#video"
       }
     },
     {
@@ -135,6 +138,20 @@
             }
           }
         ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://concresulconcreto.com.br/#video",
+      "name": "Conozca Concresul",
+      "description": "Vea al equipo en acción, la carga de los camiones hormigonera y una vista aérea de la planta en Arrozal, Piraí.",
+      "thumbnailUrl": "https://concresulconcreto.com.br/assets/concresul-usina.jpg",
+      "contentUrl": "https://concresulconcreto.com.br/assets/concresul-institucional.mp4",
+      "uploadDate": "2026-12-27",
+      "duration": "PT39S",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://concresulconcreto.com.br/#empresa"
       }
     }
   ]
@@ -225,6 +242,23 @@
       <div class="container about-inner">
         <div class="about-copy"><p class="eyebrow">SOBRE CONCRESUL</p><h2 id="about-title">Planta propia<br>en <em>Arrozal-Piraí, RJ.</em></h2><p>Desde nuestra planta en Estrada PI-22, en el 3º Distrito de Arrozal-Piraí, organizamos la producción y la entrega de concreto con nuestra propia flota.</p><a href="#orcamento" class="button button-light">Solicitar cotización</a></div>
         <div class="about-details"><svg class="about-mark" aria-hidden="true"><use href="#brand-mark"/></svg><div class="about-detail"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Concreto premezclado</h3><p>Nuestro equipo confirma contigo las especificaciones del proyecto al preparar la cotización.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Entrega programada</h3><p>Indica la ciudad y la fecha deseada para consultar la disponibilidad y las condiciones de acceso.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Bombeo por mangueras</h3><p>El equipo evalúa el recorrido desde la bomba estacionaria hasta el punto de colocación para planificar la instalación.</p></div></div></div>
+      </div>
+      <div class="container film" id="video">
+        <div class="film-copy">
+          <p class="eyebrow">Conozca Concresul</p>
+          <h3 id="film-title">De la planta a la entrega</h3>
+          <p>Vea al equipo en acción, la carga de los camiones hormigonera y una vista aérea de la planta en Arrozal, Piraí.</p>
+          <details><summary>Leer la narración</summary><p>Toda gran construcción comienza con una base sólida. En Concresul, unimos tecnología, precisión y compromiso para entregar hormigón premezclado de calidad. Desde la producción hasta la entrega, cada etapa se lleva a cabo con responsabilidad, eficiencia y atención a los detalles. Porque sabemos que detrás de cada obra hay sueños, inversiones y grandes logros. Concresul. La fuerza que sostiene su proyecto y construye el futuro.</p></details>
+        </div>
+        <div class="film-player">
+          <video aria-labelledby="film-title" controls playsinline preload="none" width="1920" height="1080" poster="/assets/concresul-usina.jpg" src="/assets/concresul-institucional.mp4">
+            <track kind="captions" src="/assets/concresul-pt.vtt" srclang="pt-BR" label="Português">
+            <track kind="subtitles" src="/assets/concresul-en.vtt" srclang="en" label="English">
+            <track kind="subtitles" src="/assets/concresul-es.vtt" srclang="es" label="Español" default>
+            <a href="/assets/concresul-institucional.mp4">Abrir vídeo en MP4</a>
+          </video>
+          <button type="button" hidden aria-label="Ver el vídeo institucional"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg><span>0:39</span></button>
+        </div>
       </div>
     </section>
 

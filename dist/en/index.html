@@ -49,6 +49,9 @@
       },
       "mainEntity": {
         "@id": "https://concresulconcreto.com.br/#empresa"
+      },
+      "video": {
+        "@id": "https://concresulconcreto.com.br/#video"
       }
     },
     {
@@ -135,6 +138,20 @@
             }
           }
         ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://concresulconcreto.com.br/#video",
+      "name": "Meet Concresul",
+      "description": "Watch our team at work, see the mixer trucks being loaded and get an aerial view of our plant in Arrozal, Piraí.",
+      "thumbnailUrl": "https://concresulconcreto.com.br/assets/concresul-usina.jpg",
+      "contentUrl": "https://concresulconcreto.com.br/assets/concresul-institucional.mp4",
+      "uploadDate": "2026-12-27",
+      "duration": "PT39S",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://concresulconcreto.com.br/#empresa"
       }
     }
   ]
@@ -225,6 +242,23 @@
       <div class="container about-inner">
         <div class="about-copy"><p class="eyebrow">ABOUT CONCRESUL</p><h2 id="about-title">Our concrete plant<br>in <em>Arrozal-Piraí, RJ.</em></h2><p>From our plant on Estrada PI-22 in the 3º Distrito of Arrozal-Piraí, we make concrete and deliver it with our own fleet.</p><a href="#orcamento" class="button button-light">Request a quote</a></div>
         <div class="about-details"><svg class="about-mark" aria-hidden="true"><use href="#brand-mark"/></svg><div class="about-detail"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Ready-mix concrete</h3><p>Our team confirms your project specifications with you when preparing your quote.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Scheduled delivery</h3><p>Tell us the city and preferred date so we can check availability and site access.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Pumping through hoses</h3><p>Our team checks the hose route from the stationary pump to the pour location to plan the setup.</p></div></div></div>
+      </div>
+      <div class="container film" id="video">
+        <div class="film-copy">
+          <p class="eyebrow">Meet Concresul</p>
+          <h3 id="film-title">From plant to delivery</h3>
+          <p>Watch our team at work, see the mixer trucks being loaded and get an aerial view of our plant in Arrozal, Piraí.</p>
+          <details><summary>Read transcript</summary><p>Every great construction project starts with a solid foundation. At Concresul, we combine technology, precision and commitment to deliver quality ready-mix concrete. From production to delivery, we handle each step with care, efficiency and attention to detail. Because we know that behind every project there are dreams, investments and great achievements. Concresul. The strength that supports your project and builds the future.</p></details>
+        </div>
+        <div class="film-player">
+          <video aria-labelledby="film-title" controls playsinline preload="none" width="1920" height="1080" poster="/assets/concresul-usina.jpg" src="/assets/concresul-institucional.mp4">
+            <track kind="captions" src="/assets/concresul-pt.vtt" srclang="pt-BR" label="Português">
+            <track kind="subtitles" src="/assets/concresul-en.vtt" srclang="en" label="English" default>
+            <track kind="subtitles" src="/assets/concresul-es.vtt" srclang="es" label="Español">
+            <a href="/assets/concresul-institucional.mp4">Open MP4 video</a>
+          </video>
+          <button type="button" hidden aria-label="Play company video"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg><span>0:39</span></button>
+        </div>
       </div>
     </section>
 

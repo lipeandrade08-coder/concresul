@@ -49,6 +49,9 @@
       },
       "mainEntity": {
         "@id": "https://concresulconcreto.com.br/#empresa"
+      },
+      "video": {
+        "@id": "https://concresulconcreto.com.br/#video"
       }
     },
     {
@@ -71,8 +74,13 @@
         "postalCode": "27182-000",
         "addressCountry": "BR"
       },
-      "areaServed": {"@type": "Place", "name": "Médio Paraíba, RJ, Brasil"},
-      "sameAs": ["https://share.google/aboj08mFWuynHGoBI"],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Médio Paraíba, RJ, Brasil"
+      },
+      "sameAs": [
+        "https://share.google/aboj08mFWuynHGoBI"
+      ],
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": -22.589281,
@@ -130,6 +138,20 @@
             }
           }
         ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://concresulconcreto.com.br/#video",
+      "name": "Conheça a Concresul",
+      "description": "Veja a equipe em ação, o carregamento das betoneiras e uma vista aérea da usina em Arrozal, Piraí.",
+      "thumbnailUrl": "https://concresulconcreto.com.br/assets/concresul-usina.jpg",
+      "contentUrl": "https://concresulconcreto.com.br/assets/concresul-institucional.mp4",
+      "uploadDate": "2026-12-27",
+      "duration": "PT39S",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://concresulconcreto.com.br/#empresa"
       }
     }
   ]
@@ -219,6 +241,23 @@
       <div class="container about-inner">
         <div class="about-copy"><p class="eyebrow">A CONCRESUL</p><h2 id="about-title">Usina própria<br>em <em>Arrozal-Piraí, RJ.</em></h2><p>Da Estrada PI-22, no 3º Distrito de Arrozal-Piraí, organizamos a produção e a entrega do concreto em frota própria.</p><a href="#orcamento" class="button button-light">Pedir orçamento</a></div>
         <div class="about-details"><svg class="about-mark" aria-hidden="true"><use href="#brand-mark"/></svg><div class="about-detail"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Concreto usinado</h3><p>A equipe confirma as especificações do projeto com você na hora do orçamento.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Entrega programada</h3><p>Informe a cidade e a data desejada para consultar a disponibilidade e as condições de acesso.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Bombeamento por mangotes</h3><p>A equipe avalia o trajeto da bomba estacionária até o ponto de aplicação para planejar a montagem.</p></div></div></div>
+      </div>
+      <div class="container film" id="video">
+        <div class="film-copy">
+          <p class="eyebrow">Conheça a Concresul</p>
+          <h3 id="film-title">Da usina à entrega</h3>
+          <p>Veja a equipe em ação, o carregamento das betoneiras e uma vista aérea da usina em Arrozal, Piraí.</p>
+          <details><summary>Ler a narração</summary><p>Toda grande construção começa com uma base sólida. Na Concresul, unimos tecnologia, precisão e compromisso para entregar concreto usinado de qualidade. Da produção à entrega, cada etapa é conduzida com responsabilidade, eficiência e atenção aos detalhes. Porque sabemos que, por trás de cada obra, existem sonhos, investimentos e grandes conquistas. Concresul. A força que sustenta o seu projeto e constrói o futuro.</p></details>
+        </div>
+        <div class="film-player">
+          <video aria-labelledby="film-title" controls playsinline preload="none" width="1920" height="1080" poster="/assets/concresul-usina.jpg" src="/assets/concresul-institucional.mp4">
+            <track kind="captions" src="/assets/concresul-pt.vtt" srclang="pt-BR" label="Português">
+            <track kind="subtitles" src="/assets/concresul-en.vtt" srclang="en" label="English">
+            <track kind="subtitles" src="/assets/concresul-es.vtt" srclang="es" label="Español">
+            <a href="/assets/concresul-institucional.mp4">Abrir vídeo em MP4</a>
+          </video>
+          <button type="button" hidden aria-label="Assistir ao vídeo institucional"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg><span>0:39</span></button>
+        </div>
       </div>
     </section>
 

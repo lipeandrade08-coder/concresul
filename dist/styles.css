@@ -544,3 +544,14 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 .directory a::after {content:"→";color:var(--green)}
 .directory a:hover,.directory a:focus-visible {background:#e8f5df;border-color:#76a785}
 .directory + .site-tools {margin-top:2rem}
+
+.film {position:relative;display:grid;grid-template-columns:1fr 1.9fr;gap:5%;align-items:center;border-top:1px solid #ffffff36;padding-block:54px 80px}
+.film-copy .eyebrow {color:var(--lime);text-transform:uppercase}
+.film-copy h3 {font-size:clamp(32px,3.5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:18px 0;text-wrap:balance}
+.film-copy p:not(.eyebrow) {color:#d9e9de;line-height:1.65}
+.film summary {cursor:pointer;color:var(--lime);font-weight:650;margin:20px 0 10px}
+.film-player {position:relative;border-radius:18px;overflow:hidden;background:#001d13;box-shadow:0 18px 36px #00170d45}
+.film-player video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.film-player button:not([hidden]) {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:auto;border:0;border-radius:40px;background:white;color:var(--forest);font-weight:750;width:122px;height:60px;box-shadow:0 5px 25px #001c1540}
+.film-player button:hover {background:var(--lime)}
+@media(max-width:850px){.film{grid-template-columns:1fr;gap:24px;padding-block:36px 54px}.film-player button:not([hidden]){height:46px;width:108px;gap:6px}}
