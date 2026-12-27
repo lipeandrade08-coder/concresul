@@ -528,3 +528,12 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
   /* The sticky header already provides a WhatsApp link. */
   .floating-contact { display: none; }
 }
+
+.plant {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(24px,5vw,80px);padding-block:clamp(36px,6vw,88px)}
+.plant h2 {font-size:clamp(2rem,3vw,3rem);line-height:1.1;letter-spacing:-.04em}
+.plant address {font-style:normal;margin:1rem 0;line-height:1.6}
+.plant-links {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.plant a:not(.button) {color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.plant p {border-top:1px solid #d8dedd;margin:1.6rem 0 .5rem;padding-top:1.4rem}
+.plant iframe {display:block;width:100%;border:0;border-radius:16px}
+@media(max-width:760px){.plant{grid-template-columns:1fr}.plant iframe{height:280px}}

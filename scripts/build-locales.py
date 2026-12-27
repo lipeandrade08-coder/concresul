@@ -14,7 +14,7 @@ CANONICAL = re.search(r'<link rel="canonical" href="([^"]+)"', PAGE)[1]
 SCRIPT = (ROOT / 'dist/script.js').read_text(encoding='utf-8')
 JS_PHRASES = {json.loads(value) for value in re.findall(r'\btr\(("(?:[^"\\]|\\.)*")\)', SCRIPT)}
 ATTR = re.compile(r'(?P<name>[\w:-]+)="(?P<value>[^"]*)"')
-COPY_ATTRS = {'alt', 'aria-label', 'placeholder', 'data-service'}
+COPY_ATTRS = {'alt', 'title', 'aria-label', 'placeholder', 'data-service'}
 META_COPY = {'description', 'og:title', 'og:description', 'og:image:alt'}
 UNTRANSLATED = {'Concresul', 'Concre', 'sul', 'm', 'cm', 'PT', 'BR', 'Arrozal-Piraí'}
 LANGUAGES = {'en': 'en_US', 'es': 'es_419'}
