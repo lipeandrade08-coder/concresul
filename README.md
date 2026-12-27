@@ -47,3 +47,7 @@ Quando o conteúdo estiver acessível sem login, confirme o retorno HTTP 200 da 
 ## Idiomas
 
 As páginas em inglês e espanhol são geradas a partir de `dist/index.html` e dos catálogos em `i18n/`. Após editar o conteúdo ou as traduções, execute `python3 scripts/build-locales.py` e inclua as páginas geradas no commit. Para verificar se estão atualizadas, use `python3 scripts/build-locales.py --check`.
+
+## Guias de serviços e cidades
+
+Edite os textos em `scripts/servicos.txt` e `scripts/cidades.txt`. Cada linha representa uma página e usa | como separador. Ao incluir uma URL, adicione o link em `dist/index.html` e atualize os catálogos de idiomas. Execute `python3 scripts/build-locales.py` e `python3 scripts/build-pages.py` para gerar as páginas e o sitemap. Os dois scripts aceitam `--check`. Inclua os arquivos gerados de dist no commit.

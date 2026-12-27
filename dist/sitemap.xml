@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://concresulconcreto.com.br/</loc>
-  </url>
-  <url>
-    <loc>https://concresulconcreto.com.br/en/</loc>
-  </url>
-  <url>
-    <loc>https://concresulconcreto.com.br/es/</loc>
-  </url>
+  <url><loc>https://concresulconcreto.com.br/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/en/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/es/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/servicos/concreto-usinado/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/servicos/entrega-com-betoneira/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/servicos/bombeamento-de-concreto/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/pirai/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/pinheiral/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/volta-redonda/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/barra-do-pirai/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/barra-mansa/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/rio-claro/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/porto-real/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/quatis/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/resende/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/itatiaia/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/valenca/</loc></url>
+  <url><loc>https://concresulconcreto.com.br/cidades/rio-das-flores/</loc></url>
 </urlset>
