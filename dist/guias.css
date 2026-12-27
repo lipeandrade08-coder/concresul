@@ -73,3 +73,4 @@ footer .container{align-items:start;flex-direction:column;gap:10px}
 
 footer .site-credit {font-size:13px;color:#d9e9de;white-space:nowrap}
 .site-credit strong {color:var(--lime);font-weight:700}
+.site-credit a {display:inline-block;padding-block:6px;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
