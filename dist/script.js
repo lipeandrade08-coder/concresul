@@ -472,3 +472,28 @@ if (film && playFilm) {
     film.play().catch(() => { film.controls = true; });
   });
 }
+
+// Keep the visitor's choice when a city or service guide opens the planner.
+const guideParams = new URLSearchParams(location.search);
+const cityLink = [...document.querySelectorAll('.directory a[href^="/cidades/"]')]
+  .find(link => link.pathname.split("/")[2] === guideParams.get("cidade"));
+if (cityLink) document.getElementById("city").value = cityLink.textContent.trim();
+const serviceChoices = new Map([
+  ["concreto-usinado", "Concreto usinado"],
+  ["entrega-com-betoneira", "Entrega com betoneiras"],
+  ["bombeamento-de-concreto", "Bombeamento com bomba estacionária"]
+]);
+const selectedGuide = serviceChoices.get(guideParams.get("servico"));
+const quoteService = document.getElementById("service");
+if (selectedGuide) quoteService.value = tr(selectedGuide);
+
+const narrowLayout = window.matchMedia("(max-width:700px)");
+const planningHelp = document.querySelector(".planning-help");
+planningHelp.open = !narrowLayout.matches;
+narrowLayout.addEventListener("change", () => { planningHelp.open = !narrowLayout.matches; });
+document.querySelector('.hero-actions a[href="#orcamento"]').addEventListener("click", () => {
+  if (!narrowLayout.matches && !quoteService.value) {
+    quoteService.value = tr("Preciso de orientação");
+    clearQuoteLink();
+  }
+});

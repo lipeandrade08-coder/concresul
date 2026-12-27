@@ -32,3 +32,33 @@ footer{padding:28px 0}
 footer .container{align-items:start;flex-direction:column;gap:10px}
 }
 @media(max-width:400px){.top .brand>span{font-size:24px}.top .brand svg{width:24px}.split h1{font-size:33px}.split .button{padding-inline:10px}}
+.contact-dock{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .contact-dock{position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:.8fr 1.1fr 1.3fr;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:white;box-shadow:0 -4px 20px #073e2c15;border-top:1px solid var(--line)}
+  .contact-dock a{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,3.45vw,15px);gap:6px;min-height:48px;color:var(--green)}
+  .contact-dock .button{padding:10px 6px;color:white}
+  .contact-dock .icon{width:17px}
+  .cover{background:linear-gradient(160deg,#053c2d,#0a553d);color:white}
+  .cover .split h1,.cover nav{color:#cbefb4}
+  .split p{color:#f0f6f1;margin:14px 0 20px;font-size:16px;line-height:1.5}
+  .split nav {margin-bottom:20px;font-size:13px}
+  .split {padding-block:26px 12px;gap:8px}
+  .split .button {background:var(--lime);color:var(--forest);width:100%}
+  .split img{height:clamp(160px,46vw,240px);filter:drop-shadow(0 12px 10px #00170fa6)}
+  .guide .directory a{overflow-wrap:normal}
+  .guide .directory:first-of-type{grid-template-columns:1fr}
+  .top .button {min-height:44px}
+}
+
+.visit-plant,.guide-action{display:none}
+@media(max-width:760px){
+  .top>.button,.split .button{display:none}
+  .visit-plant,.guide-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:8px;font-weight:700;font-size:14px;background:var(--surface);color:var(--forest)}
+  .guide-action{background:transparent;color:var(--lime);padding:0;text-decoration:underline;text-underline-offset:5px}
+  .cover .split h1{color:white}
+  .split h1 em{display:block;color:var(--lime)}
+  .split p{margin-bottom:6px}
+  .contact-dock{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+}

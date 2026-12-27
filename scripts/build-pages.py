@@ -77,11 +77,13 @@ def render(path, row):
     more = ''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in zip(extra[::2],extra[1::2]))
     if name=='Resende':
         more += '<a class="ref" href="https://resende.rj.gov.br/index.php/turismo/4">Fonte sobre o distrito · Prefeitura de Resende</a>'
+    headline = f'Concreto usinado <em>em {name}, RJ</em>' if city else f'{name} <em>em Piraí e região</em>'
     lead = intro
     if city:
         intro = f'Para consultar uma entrega de concreto em {name}, envie à Concresul o endereço da obra, o volume estimado e a data desejada. A equipe confirma a viabilidade do trajeto a partir de Arrozal, em Piraí.'
     heading = 'Como consultar a entrega' if city else focus
     faq = (f'<p>{intro}</p>' if city else '') + f'<h3>{question}</h3><p>{answer}</p>'
+    target = '/?cidade='+path.split('/')[2] if city else '/?servico='+path.split('/')[2]
     return f'''<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -100,22 +102,27 @@ def render(path, row):
 </head><body>
 <svg class="svg-library" aria-hidden="true">{logo}</svg>
 <header class="container top"><a class="brand" href="/" aria-label="Concresul, início"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>Concre<strong>sul</strong></span></a>
-<nav><a href="/#servicos">Serviços</a><a href="/#cidades">Cidades</a><a href="/#calcular">Calcular volume</a></nav>
-<a class="button" href="{wa}">WhatsApp</a></header>
+<nav><a href="/#servicos">Serviços</a><a href="/#cidades">Cidades</a><a href="{target}#calcular">Calcular volume</a></nav>
+<a class="button" href="{wa}">WhatsApp</a><a class="visit-plant" href="/#video">▶ Ver usina</a></header>
 <main>
 <div class="cover"><div class="container split">
 <div><nav aria-label="Caminho da página"><a href="/">Início</a> / <a href="/#{anchor}">{section}</a> / {name}</nav>
-<h1>{title}</h1><p>{lead}</p>
-<a class="button" href="{wa}">Pedir orçamento no WhatsApp</a></div>
+<h1>{headline}</h1><p>{lead}</p>
+<a class="button" href="{wa}">Pedir orçamento no WhatsApp</a>
+<a class="guide-action" href="{target}#orcamento">Preencher dados da obra →</a></div>
 <img src="{img}" alt="{alt}" fetchpriority="high"></div></div>
 <div class="container content"><article><h2>{heading}</h2>{faq}{more}</article>
 <aside><h2>Prepare seu pedido</h2><ul><li>{'Bairro ou CEP em '+name if city else 'Cidade e bairro da obra'}</li><li>{field}</li><li>Data prevista para concretar</li></ul>
-<a href="/#calcular">Calcular volume em m³ →</a><a href="/#orcamento">Preencher orçamento →</a></aside></div>
+<a href="{target}#calcular">Calcular volume em m³ →</a><a href="{target}#orcamento">Preencher orçamento →</a></aside></div>
 <section class="container guide"><h2>{'Serviços da Concresul' if city else 'Outros serviços'}</h2>
 <div class="directory">{links(services,path)}</div>
 <h2>{'Outras cidades' if city else 'Consulte a entrega na sua cidade'}</h2>
 <div class="directory">{links(cities,path)}</div></section></main>
 <footer><div class="container"><a href="/#localizacao">Concresul · Usina em Arrozal, Piraí – RJ</a><a href="tel:+552433332185">(24) 3333-2185</a></div></footer>
+<nav class="contact-dock" aria-label="Atalhos da obra">
+<a href="tel:+552433332185"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5Z"/></svg>Ligar</a>
+<a href="{target}#calcular">Calcular m³</a>
+<a class="button" href="{wa}">Orçamento</a></nav>
 </body></html>
 '''
 
