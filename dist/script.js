@@ -456,23 +456,6 @@ document.getElementById("download-plan").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 });
 
-const film = document.querySelector(".film-player video");
-const playFilm = document.querySelector(".film-player button");
-if (film && playFilm) {
-  film.controls = false;
-  playFilm.hidden = false;
-  const showControls = () => {
-    playFilm.hidden = true;
-    film.controls = true;
-  };
-  film.addEventListener("play", showControls);
-  playFilm.addEventListener("click", () => {
-    showControls();
-    film.focus({ preventScroll: true });
-    film.play().catch(() => { film.controls = true; });
-  });
-}
-
 // Keep the visitor's choice when a city or service guide opens the planner.
 const guideParams = new URLSearchParams(location.search);
 const cityLink = [...document.querySelectorAll('.directory a[href^="/cidades/"]')]
@@ -497,3 +480,20 @@ document.querySelector('.hero-actions a[href="#orcamento"]').addEventListener("c
     clearQuoteLink();
   }
 });
+
+// Keep native playback controls accessible, including when scripts are unavailable.
+const videoCover = document.querySelector(".film-start");
+const companyFilm = document.querySelector(".film-player video");
+if (videoCover && companyFilm) {
+  videoCover.hidden = false;
+  const revealPlayer = () => { videoCover.hidden = true; };
+  companyFilm.addEventListener("play", revealPlayer);
+  companyFilm.addEventListener("error", revealPlayer);
+  videoCover.addEventListener("click", () => {
+    revealPlayer();
+    const playback = companyFilm.play();
+    playback?.catch(() => {
+      if (companyFilm.error) document.querySelector(".film-direct").focus();
+    });
+  });
+}

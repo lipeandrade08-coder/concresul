@@ -253,14 +253,18 @@
           <p>Watch our team at work, see the mixer trucks being loaded and get an aerial view of our plant in Arrozal, Piraí.</p>
           <details><summary>Read transcript</summary><p>Every great construction project starts with a solid foundation. At Concresul, we combine technology, precision and commitment to deliver quality ready-mix concrete. From production to delivery, we handle each step with care, efficiency and attention to detail. Because we know that behind every project there are dreams, investments and great achievements. Concresul. The strength that supports your project and builds the future.</p></details>
         </div>
-        <div class="film-player">
-          <video aria-labelledby="film-title" controls playsinline preload="none" width="1920" height="1080" loading="lazy" poster="/assets/concresul-usina-800.webp" src="/assets/concresul-institucional.mp4">
-            <track kind="captions" src="/assets/concresul-pt.vtt" srclang="pt-BR" label="Português">
-            <track kind="subtitles" src="/assets/concresul-en.vtt" srclang="en" label="English" default>
-            <track kind="subtitles" src="/assets/concresul-es.vtt" srclang="es" label="Español">
-            <a href="/assets/concresul-institucional.mp4">Open MP4 video</a>
-          </video>
-          <button type="button" hidden aria-label="Play company video"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg><span>0:39</span></button>
+        <div class="film-media">
+          <div class="film-player">
+            <video aria-labelledby="film-title" controls playsinline webkit-playsinline preload="none" width="1920" height="1080" poster="/assets/concresul-usina-800.webp">
+              <source src="/assets/concresul-mobile.mp4" type="video/mp4" media="(max-width: 1024px), (pointer: coarse)">
+              <source src="/assets/concresul-institucional.mp4" type="video/mp4">
+              <track kind="captions" src="/assets/concresul-pt.vtt" srclang="pt-BR" label="Português">
+              <track kind="subtitles" src="/assets/concresul-en.vtt" srclang="en" label="English" default>
+              <track kind="subtitles" src="/assets/concresul-es.vtt" srclang="es" label="Español">
+            </video>
+            <button type="button" class="film-start" aria-label="Play company video" hidden><span aria-hidden="true">▶</span></button>
+          </div>
+          <a class="film-direct" href="/assets/concresul-mobile.mp4" target="_blank" rel="noopener noreferrer">Open MP4 video</a>
         </div>
       </div>
     </section>
