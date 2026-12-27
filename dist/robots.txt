@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://concresul-concreto.lipe-andrade08.chatgpt.site/sitemap.xml
+Sitemap: https://concresulconcreto.com.br/sitemap.xml

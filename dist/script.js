@@ -140,6 +140,7 @@ fleetTabs.forEach((tab, index) => {
 
 document.querySelectorAll("[data-service]").forEach(link => link.addEventListener("click", () => {
   document.getElementById("service").value = link.dataset.service;
+  clearQuoteLink();
 }));
 
 function positiveDecimal(input) {
@@ -164,6 +165,22 @@ const quotePlanNote = document.getElementById("quote-plan-note");
 const requiredText = [document.getElementById("name"), document.getElementById("city")];
 let quotedPieces = [];
 
+function clearQuoteLink() {
+  const status = document.getElementById("form-status");
+  status.hidden = true;
+  status.replaceChildren();
+}
+form.addEventListener("input", clearQuoteLink);
+
+const quoteDate = document.getElementById("quote-date");
+function updateMinimumDate() {
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  quoteDate.min = today.toISOString().slice(0, 10);
+}
+updateMinimumDate();
+quoteDate.addEventListener("focus", updateMinimumDate);
+
 [...requiredText, quoteVolume].forEach(field => {
   field.addEventListener("input", () => field.setCustomValidity(""));
 });
@@ -174,6 +191,7 @@ quoteVolume.addEventListener("input", () => {
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  updateMinimumDate();
   requiredText.forEach(field => {
     field.setCustomValidity(field.value.trim() ? "" : tr("Preencha este campo."));
   });
@@ -261,6 +279,7 @@ function pieceControl(action, label, piece) {
 }
 
 function renderPlan() {
+  if (quotedPieces.length) syncQuoteVolume();
   const rows = pieces.map(piece => {
     const row = document.createElement("li");
     const info = document.createElement("div");
@@ -386,13 +405,24 @@ pieceList.addEventListener("click", event => {
   (nextRemove || savePiece).focus({ preventScroll: true });
 });
 
-useVolume.addEventListener("click", () => {
-  if (!pieces.length) return;
+function syncQuoteVolume() {
+  clearQuoteLink();
+  if (!pieces.length) {
+    quoteVolume.value = "";
+    quotedPieces = [];
+    quotePlanNote.hidden = true;
+    return;
+  }
   quoteVolume.value = decimalFormat.format(totalVolume());
   quoteVolume.setCustomValidity("");
   quotedPieces = pieces.map(({ name, quantity, volume }) => ({ name, quantity, volume }));
   quotePlanNote.textContent = tr("Estimativa incluída no orçamento. Confirme o volume com a Concresul antes de fechar o pedido.");
   quotePlanNote.hidden = false;
+}
+
+useVolume.addEventListener("click", () => {
+  if (!pieces.length) return;
+  syncQuoteVolume();
 
   const service = document.getElementById("service");
   if (!service.value) service.value = tr("Concreto usinado");
