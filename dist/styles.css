@@ -601,3 +601,6 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
 }
 @media(max-width:365px){.mobile-tools a{gap:4px}.watch-usina small{display:none}.mobile-tools .icon{width:15px}.header-inner{gap:8px}}
 @media(min-width:701px){.planning-help:not([open]) summary {display:list-item;cursor:pointer}}
+
+footer .site-credit {font-size:13px;color:#d9e9de;white-space:nowrap}
+.site-credit strong {color:var(--lime);font-weight:700}

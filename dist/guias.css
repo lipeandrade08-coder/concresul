@@ -70,3 +70,6 @@ footer .container{align-items:start;flex-direction:column;gap:10px}
   .split p{margin-bottom:6px}
   .contact-dock{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
 }
+
+footer .site-credit {font-size:13px;color:#d9e9de;white-space:nowrap}
+.site-credit strong {color:var(--lime);font-weight:700}
