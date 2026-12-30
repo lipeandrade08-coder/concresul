@@ -66,6 +66,7 @@
       ],
       "telephone": "+55-24-3333-2185",
       "email": "vendas@concresul.net",
+      "logo": "https://concresulconcreto.com.br/assets/concresul-logo.webp",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Estrada PI-22, 3º Distrito",
@@ -157,7 +158,7 @@
   ]
 }
   </script>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/concresul-marca.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="motion.js" defer></script>
@@ -175,12 +176,11 @@
     <symbol id="i-support" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v7h5v-7Zm16 0h2v7h-5v-7Zm0 7v2h-7"/></symbol>
     <symbol id="i-pump" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M6 17v3m7-3v3M7 10h5m-5 3h5m4 1h3a2 2 0 0 0 2-2V8"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="brand-mark" viewBox="0 0 48 56"><path d="M25 0 42 16 25 29Zm-3 2v25L9 15Zm-15 16 14 12H0Zm-7 15h21L9 45Zm24-1 17 14-17 10Zm-3 3v19L10 47Zm7-4 17-12v24Z" fill="currentColor"/></symbol>
   </svg>
 
   <header class="header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Concresul, início"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>Concre<strong>sul</strong></span></a>
+      <a class="brand" href="#inicio" aria-label="Concresul, início"><img src="/assets/concresul-logo.webp" alt="Concresul" width="738" height="520"></a>
       <nav class="nav" id="navegacao" aria-label="Navegação principal">
         <a href="#servicos">Serviços</a><a href="#sobre">A Concresul</a><a href="#frota">Frota</a><a href="#calcular">Calcular volume</a><a href="#orcamento" data-section="contato">Orçamento</a>
         <details class="language-menu">
@@ -209,7 +209,7 @@
           <div class="hero-actions"><a class="button" href="#orcamento"><span class="wide-label">Preciso de orientação</span><span class="touch-label">Pedir orçamento</span></a><a class="button button-outline" href="#calcular"><span class="wide-label">Já tenho as medidas</span><span class="touch-label">Calcular m³</span></a></div>
         </div>
         <div class="hero-visual">
-          <div class="hero-backdrop" aria-hidden="true"><svg><use href="#brand-mark"/></svg></div>
+          <div class="hero-backdrop" aria-hidden="true"></div>
           <img class="hero-truck" src="assets/betoneira-vw-27260.svg" width="1100" height="825" alt="Caminhão betoneira branco e verde da Concresul" fetchpriority="high" srcset="/assets/betoneira-vw-27260-600.webp 600w, /assets/betoneira-vw-27260-840.webp 840w, /assets/betoneira-vw-27260.svg 1100w" sizes="(max-width:700px) min(84vw, 420px), 60vw">
         </div>
       </div>
@@ -243,7 +243,7 @@
     <section class="about" id="sobre" aria-labelledby="about-title">
       <div class="container about-inner">
         <div class="about-copy"><p class="eyebrow">A CONCRESUL</p><h2 id="about-title">Usina própria<br>em <em>Arrozal-Piraí, RJ.</em></h2><p>Da Estrada PI-22, no 3º Distrito de Arrozal-Piraí, organizamos a produção e a entrega do concreto em frota própria.</p><a href="#orcamento" class="button button-light">Pedir orçamento</a></div>
-        <div class="about-details"><svg class="about-mark" aria-hidden="true"><use href="#brand-mark"/></svg><div class="about-detail"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Concreto usinado</h3><p>A equipe confirma as especificações do projeto com você na hora do orçamento.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Entrega programada</h3><p>Informe a cidade e a data desejada para consultar a disponibilidade e as condições de acesso.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Bombeamento por mangotes</h3><p>A equipe avalia o trajeto da bomba estacionária até o ponto de aplicação para planejar a montagem.</p></div></div></div>
+        <div class="about-details"><div class="about-detail"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Concreto usinado</h3><p>A equipe confirma as especificações do projeto com você na hora do orçamento.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Entrega programada</h3><p>Informe a cidade e a data desejada para consultar a disponibilidade e as condições de acesso.</p></div></div><div class="about-detail"><span><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Bombeamento por mangotes</h3><p>A equipe avalia o trajeto da bomba estacionária até o ponto de aplicação para planejar a montagem.</p></div></div></div>
       </div>
       <div class="container film" id="video">
         <div class="film-copy">
@@ -294,10 +294,9 @@
                 <option value="screed">Contrapiso</option>
                 <option value="walk">Calçada</option>
                 <option value="solid">Laje maciça</option>
-                <option>H2</option>
-                <option>H8</option>
-                <option>H10</option>
-                <option>H12</option>
+                <option value="H8">Laje H8</option>
+                <option value="H10">Laje H10</option>
+                <option value="H12">Laje H12</option>
                 <option value="raft">Radier retangular</option>
                 <option value="beam">Viga retangular</option>
                 <option value="column">Pilar retangular</option>
@@ -345,8 +344,8 @@
         <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><strong>Aplicação na obra</strong><p>Os mangotes conduzem o concreto até o ponto de aplicação. A equipe avalia o trajeto antes da montagem.</p></li>
       </ol>
       <h3 id="area-de-atendimento">Entrega de concreto usinado em Piraí e região</h3>
-      <p>A Concresul atende o Médio Paraíba a partir da usina de Arrozal, em Piraí (RJ). Para obras em Pinheiral, Volta Redonda, Barra do Piraí, Barra Mansa ou outra cidade da região, informe o bairro ou CEP e a data prevista. A equipe verifica o trajeto, o acesso da betoneira e a disponibilidade para o endereço da obra.</p>
-      <h3 class="guide-title" id="cidades">Guias de entrega por cidade</h3><div class="directory"><a lang="pt-BR" href="/cidades/pirai/">Piraí</a><a lang="pt-BR" href="/cidades/pinheiral/">Pinheiral</a><a lang="pt-BR" href="/cidades/volta-redonda/">Volta Redonda</a><a lang="pt-BR" href="/cidades/barra-do-pirai/">Barra do Piraí</a><a lang="pt-BR" href="/cidades/barra-mansa/">Barra Mansa</a><a lang="pt-BR" href="/cidades/rio-claro/">Rio Claro</a><a lang="pt-BR" href="/cidades/porto-real/">Porto Real</a><a lang="pt-BR" href="/cidades/quatis/">Quatis</a><a lang="pt-BR" href="/cidades/resende/">Resende</a><a lang="pt-BR" href="/cidades/itatiaia/">Itatiaia</a><a lang="pt-BR" href="/cidades/valenca/">Valença</a><a lang="pt-BR" href="/cidades/rio-das-flores/">Rio das Flores</a></div>
+      <p>A Concresul atende o Médio Paraíba a partir da usina de Arrozal, em Piraí (RJ). Para obras em Pinheiral, Volta Redonda, Barra Mansa ou outra cidade da região, informe o bairro ou CEP e a data prevista. A equipe verifica o trajeto, o acesso da betoneira e a disponibilidade para o endereço da obra.</p>
+      <h3 class="guide-title" id="cidades">Consulte a entrega na sua cidade</h3><p>Selecione sua cidade para consultar informações de acesso, planejamento e orçamento. A disponibilidade é confirmada pela equipe.</p><div class="directory"><a lang="pt-BR" href="/cidades/pirai/">Piraí</a><a lang="pt-BR" href="/cidades/pinheiral/">Pinheiral</a><a lang="pt-BR" href="/cidades/volta-redonda/">Volta Redonda</a><a lang="pt-BR" href="/cidades/barra-mansa/">Barra Mansa</a><a lang="pt-BR" href="/cidades/rio-claro/">Rio Claro</a><a lang="pt-BR" href="/cidades/porto-real/">Porto Real</a><a lang="pt-BR" href="/cidades/quatis/">Quatis</a><a lang="pt-BR" href="/cidades/resende/">Resende</a><a lang="pt-BR" href="/cidades/itatiaia/">Itatiaia</a><a lang="pt-BR" href="/cidades/valenca/">Valença</a><a lang="pt-BR" href="/cidades/rio-das-flores/">Rio das Flores</a></div>
       <div class="site-tools"><details><summary>Checklist antes da concretagem</summary>
       <label><input type="checkbox"> Separei a localização da obra.</label>
       <label><input type="checkbox"> Anotei as medidas ou o volume estimado.</label>
@@ -399,8 +398,8 @@
 
     <section class="container plant" id="localizacao" aria-labelledby="plant-title">
       <div>
-        <h2 id="plant-title">Como chegar à usina</h2>
-        <address>Estrada PI-22 · 3º Distrito<br>Arrozal, Piraí · RJ</address>
+        <h2 id="plant-title">Localização e visitas à usina</h2>
+        <address>Estrada PI-22 · 3º Distrito<br>Arrozal, Piraí · RJ</address><p>Para visitas comerciais, consulte a equipe antes de ir à usina.</p>
         <div class="plant-links">
           <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Concresul+concreto+usinado+Pirai+RJ&amp;destination_place_id=ChIJ_WvID6ShngARMGA-_UzbCew" target="_blank" rel="noopener noreferrer">Traçar rota</a>
           <a href="https://share.google/aboj08mFWuynHGoBI" target="_blank" rel="noopener noreferrer">Ver perfil no Google</a>
@@ -410,10 +409,10 @@
       </div>
       <iframe title="Mapa da usina Concresul em Arrozal, Piraí" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.7278200037354!2d-44.01729319999999!3d-22.589281!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9ea1a40fc86bfd%3A0xec09db4cfd3e6030!2sConcresul%20concreto%20usinado!5e0!3m2!1spt-BR!2sbr!4v1798392313101!5m2!1spt-BR!2sbr" width="600" height="360" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </section>
-    <section class="faq section" aria-labelledby="faq-title"><div class="container faq-inner"><div><p class="eyebrow">ANTES DE CONSTRUIR</p><h2 id="faq-title">Podemos ajudar?</h2><p>Informações para dar o próximo passo.</p></div><div class="faq-list"><details><summary>Onde fica a usina da Concresul?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A usina de concreto da Concresul fica na Estrada PI-22, 3º Distrito, em Arrozal-Piraí, RJ (CEP 27182-000). Para consultar uma entrega, ligue para <a href="tel:+552433332185">(24) 3333-2185</a> ou fale pelo <a href="https://wa.me/5524999851277">WhatsApp (24) 99985-1277</a>.</p></details><details><summary>Quanto custa o m³ de concreto usinado em Piraí e região?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A Concresul prepara o orçamento para cada obra. Para consultar o preço por m³, envie a localização, o volume estimado e a resistência (FCK) indicada no projeto, se disponível. Para comparar propostas, peça também os valores da entrega e do bombeamento, se necessário.</p></details><details><summary>Quais informações preciso para pedir um orçamento?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Para começar, informe seu nome, a cidade da obra e o serviço desejado. Se souber o volume em m³ ou a data de concretagem, inclua essas informações no <a href="#orcamento">pedido de orçamento</a>.</p></details><details><summary>Como calcular quantos metros cúbicos de concreto vou usar?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Para uma peça retangular, multiplique comprimento, largura e espessura em metros. Se a espessura estiver em centímetros, divida por 100 antes de multiplicar. Use o <a href="#calcular">planejador de concretagem</a> para ter uma noção inicial. Antes de fechar o pedido, confirme a quantidade de concreto com a equipe da Concresul.</p><p>Exemplo: um piso de 5 m por 4 m com 10 cm de espessura tem volume geométrico de 5 × 4 × 0,10 = 2 m³.</p></details><details><summary>Como funciona o bombeamento com bomba estacionária?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A bomba estacionária leva o concreto por mangotes até o ponto de aplicação. Informe as condições de acesso e a distância aproximada para nossa equipe avaliar a montagem na sua obra.</p></details><details><summary>A Concresul atende a minha cidade?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Nossa base fica em Arrozal-Piraí, no Rio de Janeiro. Entre em contato e informe a localização da sua obra para consultar a área de atendimento e as condições de entrega.</p></details></div></div></section>
+    <section class="faq section" aria-labelledby="faq-title"><div class="container faq-inner"><div><p class="eyebrow">ANTES DE CONSTRUIR</p><h2 id="faq-title">Podemos ajudar?</h2><p>Informações para dar o próximo passo.</p></div><div class="faq-list"><details><summary>Como falar com a Concresul sobre uma visita?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A usina de concreto da Concresul fica na Estrada PI-22, 3º Distrito, em Arrozal-Piraí, RJ (CEP 27182-000). Para combinar uma visita comercial ou consultar uma entrega, ligue para <a href="tel:+552433332185">(24) 3333-2185</a> ou fale pelo <a href="https://wa.me/5524999851277">WhatsApp (24) 99985-1277</a>.</p></details><details><summary>Quanto custa o m³ de concreto usinado em Piraí e região?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A Concresul prepara o orçamento para cada obra. Para consultar o preço por m³, envie a localização, o volume estimado e a resistência (FCK) indicada no projeto, se disponível. Para comparar propostas, peça também os valores da entrega e do bombeamento, se necessário.</p></details><details><summary>Quais informações preciso para pedir um orçamento?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Para começar, informe seu nome, a cidade da obra e o serviço desejado. Se souber o volume em m³ ou a data de concretagem, inclua essas informações no <a href="#orcamento">pedido de orçamento</a>.</p></details><details><summary>Como calcular quantos metros cúbicos de concreto vou usar?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Para uma peça retangular, multiplique comprimento, largura e espessura em metros. Se a espessura estiver em centímetros, divida por 100 antes de multiplicar. Use o <a href="#calcular">planejador de concretagem</a> para ter uma noção inicial. Antes de fechar o pedido, confirme a quantidade de concreto com a equipe da Concresul.</p><p>Exemplo: um piso de 5 m por 4 m com 10 cm de espessura tem volume geométrico de 5 × 4 × 0,10 = 2 m³.</p></details><details><summary>Como funciona o bombeamento com bomba estacionária?<svg class="icon"><use href="#i-plus"/></svg></summary><p>A bomba estacionária leva o concreto por mangotes até o ponto de aplicação. Informe as condições de acesso e a distância aproximada para nossa equipe avaliar a montagem na sua obra.</p></details><details><summary>A Concresul atende a minha cidade?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Nossa base fica em Arrozal-Piraí, no Rio de Janeiro. Entre em contato e informe a localização da sua obra para consultar a área de atendimento e as condições de entrega.</p></details></div></div></section>
   </main>
 
-  <footer class="footer"><div class="container footer-main"><a class="brand brand-light" href="#inicio" aria-label="Concresul, voltar ao início"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>Concre<strong>sul</strong></span></a><p>Concreto de confiança.<br>Da nossa usina à sua obra.</p><nav aria-label="Navegação do rodapé"><a href="#sobre">A Concresul</a><a href="#servicos">Serviços</a><a href="#frota">Nossa frota</a><a href="#contato">Contato</a></nav><a class="footer-phone" href="tel:+552433332185"><svg class="icon"><use href="#i-phone"/></svg>(24) 3333-2185</a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Concresul. Todos os direitos reservados.</span><span class="site-credit"><span>Desenvolvido por</span><a class="studio" href="https://www.2typetecnologia.com.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/2type-logo.jpg" alt="" width="40" height="40" loading="lazy">2Type Tecnologia</a><a href="https://www.instagram.com/2typeofc/" target="_blank" rel="noopener noreferrer"><strong>@2typeofc</strong></a></span></div></footer>
+  <footer class="footer"><div class="container footer-main"><a class="brand brand-light" href="#inicio" aria-label="Concresul, voltar ao início"><img src="/assets/concresul-logo.webp" alt="Concresul" width="738" height="520"></a><p>Concreto de confiança.<br>Da nossa usina à sua obra.</p><nav aria-label="Navegação do rodapé"><a href="#sobre">A Concresul</a><a href="#servicos">Serviços</a><a href="#frota">Nossa frota</a><a href="#contato">Contato</a></nav><div class="footer-contacts"><a class="footer-phone" href="tel:+552433332185"><svg class="icon"><use href="#i-phone"/></svg>(24) 3333-2185</a><a class="footer-phone" href="https://wa.me/5524999851277" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp (24) 99985-1277</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Concresul. Todos os direitos reservados.</span><span class="site-credit"><span>Desenvolvido por</span><a class="studio" href="https://www.2typetecnologia.com.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/2type-logo.jpg" alt="" width="40" height="40" loading="lazy">2Type Tecnologia</a><a href="https://www.instagram.com/2typeofc/" target="_blank" rel="noopener noreferrer"><strong>@2typeofc</strong></a></span></div></footer>
   <a class="floating-contact" href="https://wa.me/5524999851277?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Concresul no WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg><span>Vamos conversar?</span></a>
 </body>
 </html>

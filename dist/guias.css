@@ -78,3 +78,5 @@ footer .site-credit {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px
 .site-credit img {border-radius:50%;width:40px;height:40px}
 @media(max-width:1100px){.site-credit>span{flex-basis:100%}footer .site-credit{gap:0 10px}}
 @media(max-width:760px){footer .site-credit{border-top:1px solid #ffffff26;padding-top:14px;width:100%}}
+
+.brand>img{height:64px;width:auto;max-width:140px;object-fit:contain}.guide-footer-contacts{display:grid;gap:6px}@media(max-width:700px){.brand>img{height:52px;max-width:110px}}

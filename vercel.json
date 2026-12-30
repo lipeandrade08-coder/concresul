@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/cidades/barra-do-pirai/:path*",
+      "destination": "/#area-de-atendimento",
+      "permanent": true
+    }
+  ]
 }

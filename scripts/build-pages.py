@@ -9,7 +9,7 @@ source = Path(__file__).resolve().parent
 dist = source.parent / 'dist'
 home = (dist / 'index.html').read_text('utf8')
 base = re.search(r'rel="canonical" href="([^"]+)"', home)[1].rstrip('/')
-logo = re.search(r'<symbol id="brand-mark".*?</symbol>', home)[0]
+logo = re.search(r'<img src="/assets/concresul-logo.webp"[^>]*>', home)[0]
 business = json.loads(re.search(r'application/ld\+json">(.*?)</script>', home, re.S)[1])['@graph']
 business = next(x for x in business if x['@type']=='LocalBusiness')
 business.pop('hasOfferCatalog')
@@ -96,12 +96,11 @@ def render(path, row):
 <meta property="og:url" content="{url}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{base+img}"><meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg">
+<link rel="icon" href="/assets/concresul-marca.png">
 <link rel="stylesheet" href="/guias.css">
 <script type="application/ld+json">{schema}</script>
 </head><body>
-<svg class="svg-library" aria-hidden="true">{logo}</svg>
-<header class="container top"><a class="brand" href="/" aria-label="Concresul, início"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>Concre<strong>sul</strong></span></a>
+<header class="container top"><a class="brand" href="/" aria-label="Concresul, início">{logo}</a>
 <nav><a href="/#servicos">Serviços</a><a href="/#cidades">Cidades</a><a href="{target}#calcular">Calcular volume</a></nav>
 <a class="button" href="{wa}">WhatsApp</a><a class="visit-plant" href="/#video">▶ Ver usina</a></header>
 <main>
@@ -118,7 +117,7 @@ def render(path, row):
 <div class="directory">{links(services,path)}</div>
 <h2>{'Outras cidades' if city else 'Consulte a entrega na sua cidade'}</h2>
 <div class="directory">{links(cities,path)}</div></section></main>
-<footer><div class="container"><a href="/#localizacao">Concresul · Usina em Arrozal, Piraí – RJ</a><a href="tel:+552433332185">(24) 3333-2185</a><span class="site-credit"><span>Desenvolvido por</span><a class="studio" href="https://www.2typetecnologia.com.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/2type-logo.jpg" alt="" width="40" height="40" loading="lazy">2Type Tecnologia</a><a href="https://www.instagram.com/2typeofc/" target="_blank" rel="noopener noreferrer"><strong>@2typeofc</strong></a></span></div></footer>
+<footer><div class="container"><a href="/#localizacao">Concresul · Usina em Arrozal, Piraí – RJ</a><div class="guide-footer-contacts"><a href="tel:+552433332185">(24) 3333-2185</a><a href="https://wa.me/5524999851277">WhatsApp (24) 99985-1277</a></div><span class="site-credit"><span>Desenvolvido por</span><a class="studio" href="https://www.2typetecnologia.com.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/2type-logo.jpg" alt="" width="40" height="40" loading="lazy">2Type Tecnologia</a><a href="https://www.instagram.com/2typeofc/" target="_blank" rel="noopener noreferrer"><strong>@2typeofc</strong></a></span></div></footer>
 <nav class="contact-dock" aria-label="Atalhos da obra">
 <a href="tel:+552433332185"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5Z"/></svg>Ligar</a>
 <a href="{target}#calcular">Calcular m³</a>

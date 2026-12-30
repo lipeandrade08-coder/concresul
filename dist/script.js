@@ -312,18 +312,20 @@ function renderPlan() {
 const slab = document.getElementById("slab");
 const hint = document.getElementById("measure-example");
 const defaultHint = hint.textContent;
+const slabDepths = Object.freeze({H8: 8, H10: 10, H12: 12});
 function isRibbedSlab(type) {
-  return ["H2", "H8", "H10", "H12"].includes(type);
+  return Object.hasOwn(slabDepths, type);
 }
 
 function updateSlab() {
   const ribbed = isRibbedSlab(slab.value);
   const height = ["beam", "column", "footing"].includes(slab.value);
-  document.querySelector('label[for="piece-depth"]').textContent = ribbed ? tr("Espessura equivalente") : height ? tr("Altura") : tr("Espessura");
+  document.querySelector('label[for="piece-depth"]').textContent = ribbed ? tr("Espessura de cálculo") : height ? tr("Altura") : tr("Espessura");
   dimensions[2].placeholder = ribbed || height ? "" : "10";
-  dimensions[2].value = "";
+  dimensions[2].value = ribbed ? String(slabDepths[slab.value]) : "";
+  dimensions[2].readOnly = ribbed;
   dimensions[2].setCustomValidity("");
-  hint.textContent = ribbed ? tr("Use a espessura equivalente de concreto em cm, incluindo capa e nervuras. A altura total da laje e a espessura da capa isolada não representam essa medida. Confirme o valor com a Concresul.") : defaultHint;
+  hint.textContent = ribbed ? tr("Espessura de referência definida pelo tipo de laje para estimativa comercial. O consumo real depende do projeto e dos componentes da laje; confirme com a Concresul.") : defaultHint;
   if (height) {
     hint.textContent = slab.value === "beam"
       ? tr("Comprimento e largura em metros. Altura em centímetros.")
@@ -344,7 +346,7 @@ function resetEstimator() {
 estimator.addEventListener("submit", event => {
   event.preventDefault();
   const measures = dimensions.map(field => {
-    const value = positiveDecimal(field.value);
+    const value = field === dimensions[2] && isRibbedSlab(slab.value) ? slabDepths[slab.value] : positiveDecimal(field.value);
     field.setCustomValidity(value === null ? tr("Informe uma medida maior que zero. Exemplo: 2,5.") : "");
     return value;
   });
